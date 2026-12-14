@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk | Toko ATK</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="produk">
+  <nav></nav>
+  <main>
+    <h1>Data Produk</h1>
+    <section>
+      <form id="formProduk" class="grid">
+        <label>Nama <input name="nama" required></label>
+        <label>Harga <input name="harga" type="number" min="1" required></label>
+        <label>Stok <input name="stok" type="number" min="0" required></label>
+        <button>Simpan</button>
+      </form>
+      <small>Isi nama yang sama untuk mengubah harga atau stok.</small>
+    </section>
+    <section>
+      <table>
+        <thead><tr><th>Nama</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead>
+        <tbody id="tabelProduk"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

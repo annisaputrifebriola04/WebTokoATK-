@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir | Toko ATK</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="kasir">
+  <nav></nav>
+  <main>
+   <main>
+  <h1>Kasir</h1>
+  <section>
+    <form id="formKasir" class="grid">
+      <label>Produk <select id="pilih" required></select></label>
+      <label>Jumlah <input id="jumlah" type="number" min="1" value="1" required></label>
+      <button>Tambah</button>
+    </form>
+    <p id="pesan" role="status"></p>
+  </section>
+  <section>
+    <table>
+      <thead><tr><th>Nama</th><th>Jumlah</th><th>Subtotal</th><th>Aksi</th></tr></thead>
+      <tbody id="keranjang"></tbody>
+    </table>
+    <h2 id="total"></h2>
+    <div class="bayar">
+      <label>Uang bayar <input id="bayar" type="number" min="0"></label>
+      <button id="tombolBayar">Bayar</button>
+    </div>
+  </section>
+</main>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

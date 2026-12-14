@@ -1,0 +1,389 @@
+/* =============== 1. DASAR =============== */
+:root {
+  --utama: #4f46e5;
+  --gelap: #1e1b4b;
+  --latar: linear-gradient(135deg, #e4e7f5, #d9dcef);
+  --kartu: #fdfdff;
+  --garis: #e0e3f0;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2340;
+  background: var(--latar) fixed;
+}
+
+body:not(.login) {
+  padding-left: 220px;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+section {
+  margin-bottom: 20px;
+  padding: 24px;
+  overflow-x: auto;
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #1e1b4b14;
+}
+
+footer {
+  padding: 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #474c6e;
+}
+
+/* =============== 2. SIDEBAR =============== */
+nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 220px;
+  padding: 24px 16px;
+  background: var(--gelap);
+}
+
+nav::before {
+  content: "✏️ Toko ATK";
+  margin-bottom: 24px;
+  padding: 0 12px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+nav a {
+  padding: 10px 12px;
+  color: #c7caf0;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+nav a:hover {
+  background: #ffffff14;
+}
+
+nav a.aktif {
+  font-weight: 700;
+  color: #fff;
+  background: var(--utama);
+}
+
+nav button {
+  margin-top: auto;
+  background: #ffffff1f;
+}
+
+/* =============== 3. FORM DAN TOMBOL =============== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+  gap: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+  padding: 0 14px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #c9cce0;
+  border-radius: var(--radius);
+}
+
+input:focus,
+select:focus {
+  outline: 3px solid #4f46e540;
+  border-color: var(--utama);
+}
+
+button {
+  min-height: 46px;
+  padding: 0 20px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--utama);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+.grid label,
+.grid button {
+  margin-bottom: 0;
+}
+
+button.hapus,
+button.edit {
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+}
+
+button.hapus { background: #dc2626; }
+button.edit { background: #f59e0b; }
+
+.aksi {
+  display: flex;
+  gap: 6px;
+}
+
+#tombolBayar {
+  width: 100%;
+  background: #047857;
+}
+
+/* =============== 4. TABEL =============== */
+table {
+  width: 100%;
+  margin-bottom: 16px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--garis);
+}
+
+th {
+  font-size: 0.9rem;
+  color: #4b5078;
+  background: #eef0fa;
+}
+
+tbody tr:hover {
+  background: #f3f3ff;
+}
+
+#total,
+#omzet {
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  text-align: right;
+  background: #eef0ff;
+  border-radius: var(--radius);
+}
+
+#pesan {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* =============== 5. BERANDA =============== */
+#ringkasan {
+  align-items: stretch;
+}
+
+#ringkasan section {
+  margin: 0;
+  color: #5b6080;
+  border-top: 5px solid var(--utama);
+}
+
+#ringkasan section:nth-child(2) {
+  border-top-color: #d97706;
+}
+
+#ringkasan section:nth-child(3) {
+  border-top-color: #0284c7;
+}
+
+#ringkasan section:nth-child(4) {
+  border-top-color: #059669;
+}
+
+#ringkasan h2 {
+  margin-top: 8px;
+  font-size: 1.8rem;
+  color: #1f2340;
+}
+
+/* =============== 6. LOGIN =============== */
+.login {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #1e1b4b, #4f46e5);
+}
+
+.login main {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login label {
+  text-align: left;
+}
+
+.login button {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.login h1 {
+  margin-bottom: 0;
+}
+
+.login h1::after {
+  content: "Halo! Semangat jualan hari ini 👋";
+  display: block;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #5b6080;
+}
+
+/* =============== 7. HIASAN LOGIN =============== */
+.login section::before {
+  content: "";
+  display: block;
+  height: 110px;
+  margin-bottom: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140'%3E%3Ccircle cx='120' cy='70' r='68' fill='%23eef0ff'/%3E%3Crect x='72' y='22' width='72' height='96' rx='10' fill='%234f46e5'/%3E%3Crect x='82' y='22' width='6' height='96' fill='%23ffffff55'/%3E%3Ccircle cx='108' cy='62' r='5' fill='%23fff'/%3E%3Ccircle cx='130' cy='62' r='5' fill='%23fff'/%3E%3Cpath d='M105 80q14 14 28 0' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cg transform='rotate(25 170 75)'%3E%3Crect x='161' y='28' width='18' height='12' rx='4' fill='%23f472b6'/%3E%3Crect x='161' y='40' width='18' height='62' fill='%23fbbf24'/%3E%3Cpath d='M161 102h18l-9 20z' fill='%23fde3b0'/%3E%3Cpath d='M166 113h8l-4 9z' fill='%231e1b4b'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body.login::before,
+body.login::after {
+  position: fixed;
+  font-size: 5rem;
+  opacity: 0.35;
+  animation: melayang 4s ease-in-out infinite alternate;
+}
+
+body.login::before {
+  content: "📚 ✂️";
+  top: 12%;
+  left: 7%;
+}
+
+body.login::after {
+  content: "📏 🖍️";
+  right: 7%;
+  bottom: 12%;
+}
+
+@keyframes melayang {
+  to {
+    transform: translateY(-18px);
+  }
+}
+
+/* =============== 8. LAYAR KECIL =============== */
+@media (max-width: 700px) {
+  body:not(.login) {
+    padding-left: 0;
+  }
+
+  nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  nav::before {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  nav button {
+    margin: 0;
+  }
+}
+
+/* =============== 9. HALAMAN KASIR (muat satu layar) =============== */
+body[data-page="kasir"] main { padding: 16px 24px; }
+
+body[data-page="kasir"] h1 {
+  margin-bottom: 12px;
+  font-size: 1.5rem;
+}
+
+body[data-page="kasir"] section {
+  padding: 14px 20px;
+  margin-bottom: 12px;
+}
+
+body[data-page="kasir"] #pesan { margin-top: 10px; }
+body[data-page="kasir"] #pesan:empty { display: none; }
+
+body[data-page="kasir"] #pesan:not(:empty) {
+  padding: 8px 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  color: #065f46;
+  background: #d1fae5;
+  border-radius: 10px;
+}
+
+body[data-page="kasir"] table { margin-bottom: 10px; }
+
+body[data-page="kasir"] th,
+body[data-page="kasir"] td { padding: 8px 12px; }
+
+body[data-page="kasir"] #total {
+  margin-bottom: 10px;
+  padding: 8px 18px;
+  font-size: 1.15rem;
+}
+
+.bayar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.bayar label {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.bayar #tombolBayar {
+  width: auto;
+  padding: 0 48px;
+}
